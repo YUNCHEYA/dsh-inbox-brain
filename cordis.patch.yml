@@ -1,0 +1,22 @@
+# ============================================================================
+# dsh-inbox-brain —— DSH bundle patch
+# ============================================================================
+# 纯本地：任务存在 $DSH_HOME/inbox-brain/state.json（DSH_HOME 缺省为 ~/.dsh）。
+#
+# 宿主半（lib/index.js）：
+#   GET/POST /dsh-inbox-brain/calendar   面板读、勾选写
+#   + inbox 工具（scan / capture / card / update）
+#   + inbox-brain skill（触发词：倒一下脑子 / 收件箱 / 今天清空）
+# 客户端半（lib/client.js）：右侧栏「今日卡」tab。
+# ============================================================================
+
+- insert:
+    - id: inbox-brain
+      name: dsh-inbox-brain
+      config:
+        # 相对路径按会话工作目录解析；也可写绝对路径
+        inboxFile: inbox.md
+        # 留空 = 用系统本地时区；可填 Asia/Shanghai
+        timezone: ''
+        # scan 一次最多列多少条新行
+        maxScanLines: 40
